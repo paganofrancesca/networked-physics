@@ -1,0 +1,6 @@
+/* Interruttore EN | IT nell'intestazione */
+.lang-sw{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;align-self:center}
+.lang-sw button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;font-weight:650;letter-spacing:.5px;padding:5px 9px;cursor:pointer}
+.lang-sw button+button{border-left:1px solid var(--line)}
+.lang-sw button:hover{color:var(--text)}
+.lang-sw button.on{background:var(--accent);color:#fff}

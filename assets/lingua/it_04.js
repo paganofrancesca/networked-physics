@@ -1,0 +1,27 @@
+/* Dizionario italiano, parte 4: residui trovati dalla scansione (conteggi con grassetto, legende, identificativi). */
+if (window.AtlasI18n) window.AtlasI18n.add('it', {
+  '<b>{n1}</b>L{n2} clusters': '<b>{n1}</b>cluster L{n2}',
+  '<b>{n1}</b>L{n2} domains': '<b>{n1}</b>domini L{n2}',
+  '<b>{n1}</b>L{n2} families': '<b>{n1}</b>famiglie L{n2}',
+  '<b>{n1}</b>L{n2} topics': '<b>{n1}</b>argomenti L{n2}',
+  '<b>{n1}</b>provisional': '<b>{n1}</b>provvisori',
+  '<b>{n1}</b>unstable': '<b>{n1}</b>instabili',
+  'Only this course': 'Solo questo corso',
+  'Shared by several courses': 'Condiviso da più corsi',
+  'Networked Physics': 'Networked Physics',
+  'Show filters': 'Mostra i filtri',
+  'Show level panel': 'Mostra il pannello Livello',
+  'HYB_L{n1}': 'HYB_L{n1}',
+  'PHYS-{n1}/A': 'PHYS-{n1}/A',
+  'Cosine on L{n1} topics: |A∩B| / √(|A||B|) · L{n2} · Hybrid topics · colour scale fixed across levels': 'Coseno sugli argomenti L{n1}: |A∩B| / √(|A||B|) · L{n2} · Argomenti Ibrido · scala dei colori fissa tra i livelli',
+  'Jaccard on L{n1} topics: |A∩B| / |A∪B| · L{n2} · Hybrid topics · colour scale fixed across levels': 'Jaccard sugli argomenti L{n1}: |A∩B| / |A∪B| · L{n2} · Argomenti Ibrido · scala dei colori fissa tra i livelli',
+  'Shared L{n1} topics (count) · L{n2} · Hybrid topics · colour scale fixed across levels': 'Argomenti L{n1} condivisi (conteggio) · L{n2} · Argomenti Ibrido · scala dei colori fissa tra i livelli',
+  'C{n1} · {n2} courses · {n3} knowledge': 'C{n1} · {n2} corsi · {n3} conoscenza',
+  'Placement instability: not computed for Hybrid.': 'Instabilità della collocazione: non calcolata per l’Ibrido.',
+  'mean of pairs': 'media delle coppie',
+  'Shared by several': 'Condiviso da più',
+  'Only {c}': 'Solo {c}',
+  'shared by {n1}+ courses · {n2}': 'condiviso da {n1}+ corsi · {n2}',
+  'Venn HYB_L{n1}': 'Venn HYB_L{n1}',
+  'Community {n1}': 'Comunità {n1}'
+});
