@@ -944,7 +944,7 @@ function showLayoutTip(layout) {
     <h4>${esc(g.name)}</h4>
     <p>${esc(g.how)}</p>
     <h5>Getting the most out of it</h5>
-    <ul>${g.tips.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="lay-slot">${layTipNote(g)}</div></div>`;
+    <ul>${g.tips.filter((x) => !(viewOff('communities') && /Community Explorer/.test(x))).map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="lay-slot">${layTipNote(g)}</div></div>`;
   t.setAttribute('aria-label', g.name + ': how it works');
   t.dataset.layout = layout;
   t.hidden = false;
@@ -2146,6 +2146,7 @@ function bindUI() {
     body.classList.toggle(side);
     setTimeout(() => sigma.refresh(), 260);
   }));
+  $$('.nav .tab').forEach((t) => { if (viewOff(t.dataset.mode)) t.hidden = true; });
   $$('.nav .tab').forEach((t) => t.addEventListener('click', () => { if (!t.disabled) setMode(t.dataset.mode); }));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && layTipOpen()) { hideLayoutTip(); return; }
@@ -2310,8 +2311,9 @@ function bindLevelButtons() {
     if (b && LVL_KEYS.includes(b.dataset.level)) switchLevel(b.dataset.level);
   });
 }
+const viewOff = (m) => (window.ATLAS_VIEWS_OFF || []).includes(m); /* viste spente: assets/viste-spente.js */
 function setMode(mode) {
-  if (mode !== 'network' && !views[mode]) return;
+  if (mode !== 'network' && (!views[mode] || viewOff(mode))) return;
   const prev = state.mode;
   if (prev === mode) return;
   state.mode = mode;

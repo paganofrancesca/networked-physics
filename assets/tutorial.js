@@ -83,7 +83,10 @@
         text: 'This button opens the official course sheet of the selected course, from any screen. I have opened it now.' },
       { id: 'sheet-pane', target: '#scheda', place: 'left', title: 'Read and compare sheets',
         text: 'The sheet follows the course you select. Choose another course from the list, or press <b>Compare</b> to open a second sheet side by side.' },
-      { id: 'tabs', target: '.nav', place: 'bottom', title: 'Seven views of the same data',
+      (window.ATLAS_VIEWS_OFF || []).length === 2 && window.ATLAS_VIEWS_OFF.includes('hierarchy') && window.ATLAS_VIEWS_OFF.includes('communities')
+        ? { id: 'tabs', target: '.nav', place: 'bottom', title: 'Five views of the same data',
+          text: '<b>Overlap</b>, <b>Similarity Matrix</b>, <b>Curriculum Flow</b> and <b>Course Comparison</b> look at the curriculum from different angles. The first time you open each one, a short guide appears.' }
+        : { id: 'tabs', target: '.nav', place: 'bottom', title: 'Seven views of the same data',
         text: '<b>Overlap</b>, <b>Semantic Hierarchy</b>, <b>Similarity Matrix</b>, <b>Community Explorer</b>, <b>Curriculum Flow</b> and <b>Course Comparison</b> look at the curriculum from different angles. The first time you open each one, a short guide appears.' },
       { id: 'help', target: '#tour-btn', place: 'bottom', title: 'That is it',
         text: 'Use <b>?</b> to replay this tour or the guide of any screen. The <b>i</b> button next to it explains where the data come from and how links were built. Enjoy exploring!' },

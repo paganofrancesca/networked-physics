@@ -37,6 +37,7 @@ button,input,select{font:inherit;color:inherit}
 
 /* Navigation */
 .nav{display:flex;gap:2px;padding:0 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+.tab[hidden]{display:none}
 .tab{background:none;border:0;padding:10px 12px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .2s,border-color .2s}
 .tab:hover:not(:disabled){color:var(--text)}
 .tab.active{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
