@@ -1,9 +1,9 @@
 /* Tutorial guidato dell'Atlas.
-   1. Benvenuto: schermata a dissolvenza (alla prima visita, o dal menu «?» se richiesto).
+   1. Benvenuto: schermata a dissolvenza (a ogni apertura del sito, se gli avvii automatici sono accesi; o dal menu «?»).
    2. Nuvoletta di presentazione: che cosa c'e' nel sito, in poche frasi.
    3. Cursore rosa: indica gli elementi, con riquadro e spiegazione; in alcuni passi compie un'azione vera (selezionare un corso,
       aprire la scheda PDF) e a fine tour ripristina lo stato che l'utente aveva.
-   Alla prima visita di ciascuna scheda (Overlap, Semantic Hierarchy, ...) parte un mini-tour dedicato.
+   Alla prima visita di ciascuna scheda (Overlap, Semantic Hierarchy, ...) parte un mini-tour dedicato (questo si', solo la prima volta).
    - Nessuna libreria: JavaScript e CSS puri, funziona anche senza rete e nella copia pubblica.
    - Tutti i testi e i passi sono dichiarati in TOURS, qui sotto: per cambiare una frase o aggiungere un passo basta modificare quella tabella.
    - Memoria: localStorage 'atlas.tour.v1' ({main:1, overlap:1, ..., auto:false}); se il browser lo vieta, vale solo per la sessione.
@@ -405,7 +405,9 @@
     const q = (window.location && window.location.search) || '';
     const force = /[?&]tour=1(&|$)/.test(q);
     if (!force && (window.ATLAS_NO_TOUR === true || /[?&]tour=0(&|$)/.test(q))) return;
-    if (force || (autoOn() && !seen('main'))) welcome({ splash: true });
+    /* il benvenuto (schermata + nuvoletta di presentazione) compare a ogni apertura del sito, non solo la prima volta; si spegne con la casella
+       «avvii automatici» del menu «?». Le guide delle singole schede, invece, partono solo alla prima visita di ciascuna. */
+    if (force || autoOn()) welcome({ splash: true });
   }
 
   window.AtlasTour = {
