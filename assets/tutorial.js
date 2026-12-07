@@ -1,5 +1,5 @@
 /* Tutorial guidato dell'Atlas.
-   1. Benvenuto: schermata a dissolvenza (a ogni apertura del sito, se gli avvii automatici sono accesi; o dal menu «?»).
+   1. Benvenuto: schermata a dissolvenza (a OGNI apertura del sito; ?tour=0 la spegne); alla primissima visita segue la nuvoletta di presentazione.
    2. Nuvoletta di presentazione: che cosa c'e' nel sito, in poche frasi.
    3. Cursore rosa: indica gli elementi, con riquadro e spiegazione; in alcuni passi compie un'azione vera (selezionare un corso,
       aprire la scheda PDF) e a fine tour ripristina lo stato che l'utente aveva.
@@ -405,9 +405,9 @@
     const q = (window.location && window.location.search) || '';
     const force = /[?&]tour=1(&|$)/.test(q);
     if (!force && (window.ATLAS_NO_TOUR === true || /[?&]tour=0(&|$)/.test(q))) return;
-    /* il benvenuto (schermata + nuvoletta di presentazione) compare a ogni apertura del sito, non solo la prima volta; si spegne con la casella
-       «avvii automatici» del menu «?». Le guide delle singole schede, invece, partono solo alla prima visita di ciascuna. */
-    if (force || autoOn()) welcome({ splash: true });
+    /* alla primissima visita: schermata di benvenuto + nuvoletta di presentazione + giro. Alle aperture successive: solo la schermata
+       di benvenuto (dissolvenza), anche con gli avvii automatici spenti; la nuvoletta e le guide non ricompaiono. */
+    if (force || (autoOn() && !seen('main'))) welcome({ splash: true }); else splash();
   }
 
   window.AtlasTour = {
