@@ -272,7 +272,7 @@ function sizeOf(n) {
   const cap = n.kind === 'course' ? state.capC : state.capU;
   if (cap) s = Math.min(s, cap);
   if (n.kind === 'course' && STAR_LAYOUTS.has(state.layout)) s = Math.max(s, Math.min(7, cap || 7));
-  return s * state.size;
+  return s * state.size * (isMobile() ? 0.65 : 1);   /* su telefono i nodi sono piu' piccoli: lo schermo e' stretto */
 }
 function colorOf(n) {
   if (n.kind === 'course') return n.ciclo === 'Triennale' ? COL.tri : COL.mag;

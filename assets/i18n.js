@@ -68,6 +68,14 @@
     return s.rev;
   }
 
+  /* ---------- nomi dei cicli in inglese ----------
+     Nei dati e nel codice i cicli si chiamano «Triennale» e «Magistrale» (sigle «Tri», «Mag»). In inglese si mostrano come Bachelor e Master
+     (BSc, MSc): e' una riscrittura del testo mostrato, applicata anche a cio' che il codice scrive dopo; in italiano si torna ai nomi originali
+     prima di cercare nei dizionari (le chiavi restano quelle con «Triennale»). */
+  const CYC = [[/\bTriennale\b/gi, 'Bachelor'], [/\bMagistrale\b/gi, 'Master'], [/\bTri\b/g, 'BSc'], [/\bMag\b/g, 'MSc']];
+  const CYC_BACK = [[/\b(?:Bachelor|BACHELOR)\b/g, 'Triennale'], [/\b(?:Master|MASTER)\b/g, 'Magistrale'], [/\bBSc\b/g, 'Tri'], [/\bMSc\b/g, 'Mag']];
+  const swap = (str, table) => { let o = str; for (const [re, w] of table) o = o.replace(re, (m) => (m.length > 2 && m === m.toUpperCase() ? w.toUpperCase() : w)); return o; };
+
   /* cerca la traduzione di una stringa gia' normalizzata; null se non c'e' */
   const cache = new Map();
   function look(n, dir, depth) {
@@ -95,7 +103,10 @@
     const n = norm(str); if (!n || !hasWords(n)) return null;
     const ck = dir + '\u0001' + n;
     if (cache.has(ck)) return cache.get(ck);
-    const r = look(n, dir, 0);
+    let r;
+    if (dir === 'rw') { const w = swap(n, CYC); r = w !== n ? w : null; }   /* inglese: solo i nomi dei cicli */
+    else if (dir === 'it') { const b = swap(n, CYC_BACK); r = look(b, 'it', 0); if (r == null && b !== n) r = b; }
+    else r = look(n, dir, 0);
     if (cache.size > 20000) cache.clear();
     cache.set(ck, r); return r;
   }
@@ -119,6 +130,7 @@
   /* ---------- DOM ---------- */
   const tracked = new Map(); /* nodo -> {en, it} ; elemento -> {attr: {en, it}} */
   let busy = false, mo = null;
+  const DIR = () => (lang === 'it' ? 'it' : 'rw');   /* direzione di traduzione del DOM */
   const off = (n) => !!(n.closest && n.closest('[data-i18n="off"]'));
   function inlineOnly(n) {
     for (const c of n.childNodes) {
@@ -131,7 +143,7 @@
 
   function textNode(n) {
     const p = n.parentNode; if (!p || p.nodeType !== 1 || SKIP.has(p.tagName)) return;
-    const d = n.data, r = translate(d, lang === 'it' ? 'it' : 'en');
+    const d = n.data, r = translate(d, DIR());
     if (r == null) { if (lang === 'it') miss(d); return; }
     const lead = d.match(/^\s*/)[0], trail = d.match(/\s*$/)[0];
     const out = lead + r + trail;
@@ -142,7 +154,7 @@
   function attrs(el, only) {
     for (const a of only ? [only] : ATTRS) {
       if (!el.hasAttribute(a)) continue;
-      const v = el.getAttribute(a), r = translate(v, lang === 'it' ? 'it' : 'en');
+      const v = el.getAttribute(a), r = translate(v, DIR());
       if (r == null) { if (lang === 'it') miss(v); continue; }
       if (lang === 'it') { const rec = tracked.get(el) || {}; const prev = rec[a]; rec[a] = { en: prev && prev.it === v ? prev.en : v, it: r }; tracked.set(el, rec); }
       el.setAttribute(a, r);
@@ -153,7 +165,7 @@
     let hasEl = false, hasText = false;
     for (const c of el.childNodes) { if (c.nodeType === 3) { if (hasWords(c.data)) hasText = true; } else if (c.nodeType === 1) hasEl = true; }
     if (!hasEl || !hasText || !inlineOnly(el)) return false;
-    const html = el.innerHTML, r = translate(html, lang === 'it' ? 'it' : 'en');
+    const html = el.innerHTML, r = translate(html, DIR());
     if (r == null) { if (lang === 'it') miss(html); return true; } /* e' una frase intera: o c'e' la traduzione dell'insieme o resta com'e' (niente pezzi sparsi) */
     if (lang === 'it') { const prev = tracked.get(el); tracked.set(el, Object.assign({}, prev, { _html: { en: prev && prev._html && prev._html.it === html ? prev._html.en : html, it: r } })); }
     el.innerHTML = r; return true;
@@ -184,10 +196,10 @@
     }
     tracked.clear();
   }
-  function pass(root) { busy = true; try { walk(root || document.body); if (!root) { document.title = translate(document.title, lang === 'it' ? 'it' : 'en') || document.title; } } finally { busy = false; } }
+  function pass(root) { busy = true; try { walk(root || document.body); if (!root) { document.title = translate(document.title, DIR()) || document.title; } } finally { busy = false; } }
 
   function onMut(recs) {
-    if (lang !== 'it' || busy) return;
+    if (busy) return;
     busy = true;
     try {
       for (const r of recs) {
@@ -225,7 +237,7 @@
   function start() {
     syncSwitch();
     document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('#lang-sw [data-lang]'); if (b) set(b.dataset.lang); });
-    if (lang === 'it') pass();
+    pass();
     observe();
   }
 

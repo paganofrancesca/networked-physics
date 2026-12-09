@@ -1511,5 +1511,12 @@ window.AtlasI18n && window.AtlasI18n.addTitles('it', {
   'X-ray Optics Fabrication': 'Fabbricazione di ottiche per raggi X',
   'X-Ray Sources and Beam Optics': 'Sorgenti di raggi X e ottica dei fasci',
   'Yang–Mills and Lattice Gauge Theory': 'Teoria di Yang–Mills e di gauge su reticolo',
-  'Zero-Point Energy': 'Energia di punto zero'
+  'Zero-Point Energy': 'Energia di punto zero',
+  'Interpolation': 'Interpolazione',
+  'Quasiparticles and Elementary Excitations': 'Quasiparticelle ed eccitazioni elementari',
+  'Oxidation-Reduction Reactions': 'Reazioni di ossidoriduzione',
+  'Atomic and Molecular Masses': 'Masse atomiche e molecolari',
+  'Mathematical Induction and Proof Techniques': 'Induzione matematica e tecniche di dimostrazione',
+  'Molecular Orbital Theory': 'Teoria degli orbitali molecolari',
+  'Discrete Dynamical Systems': 'Sistemi dinamici discreti'
 });
