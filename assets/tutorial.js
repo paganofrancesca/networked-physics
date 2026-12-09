@@ -56,7 +56,7 @@
     id: 'intro', wide: true, next: 'Start the tour',
     title: 'Networked Physics',
     text: '<p>This is a tool to explore the <b>network between courses and topics</b> of the Physics programmes at UniPA, <b>Triennale</b> and <b>Magistrale</b>. Each course sheet (syllabus) has been broken down into <b>atomic concepts</b> (level <b>L1</b>), which are then grouped into broader <b>topics</b> (level <b>L2</b>) in three different ways.</p>' +
-      '<p class="t-note"><b>What is solid and what is not.</b> The concepts and their links to the courses come directly from the course sheets. The grouping into topics is an <i>interpretation</i>: it was proposed by a language model or computed from the wording of the concepts, and it has limits that the tour explains.</p>' +
+      '<p class="t-note"><b>Warning.</b> The concepts and their links to the courses come directly from the course sheets. The grouping into topics is an <i>interpretation</i>: it was proposed by a language model or computed from the wording of the concepts, and it has limits that the tour explains.</p>' +
       '<p>The network makes it easy to see similarities between courses: which concepts they share, where programmes overlap, how topics are organised. You can read the original course sheets (PDF) next to the analysis. Technical terms underlined with dots (such as <b>betweenness</b>) can be clicked to see what they mean.</p>' +
       '<p>Let me show you around: a pink cursor will point at the main parts.</p>',
   };
