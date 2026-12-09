@@ -293,6 +293,17 @@
   }
   function focusNext(R) { const b = $('[data-a="next"]', R.ui.card); if (b && b.focus) { try { b.focus({ preventScroll: true }); } catch (e) { /* ignora */ } } }
 
+  /* risolve quando la dissolvenza di uscita della nuvoletta e' finita (transitionend), con un limite di tempo di sicurezza */
+  function faded(card) {
+    return new Promise((res) => {
+      let done = false;
+      const fin = () => { if (done) return; done = true; card.removeEventListener('transitionend', h); res(); };
+      const h = (e) => { if (e.target === card && e.propertyName === 'opacity') fin(); };
+      card.addEventListener('transitionend', h);
+      setTimeout(fin, 500);
+    });
+  }
+
   async function go(i, dir) {
     const R = run; if (!R) return;
     if (i >= R.steps.length) return end(true);
@@ -301,7 +312,7 @@
     const st = R.steps[i], ui = R.ui;
     const wasOn = ui.card.classList.contains('on');
     ui.card.classList.remove('on');
-    const fadeOut = wasOn && !fast() ? sleep(360) : null; /* la nuvoletta finisce di sparire prima che il testo cambi: niente lampi */
+    const fadeOut = wasOn && !fast() ? faded(ui.card) : null; /* la nuvoletta finisce di sparire prima che il testo cambi: niente lampi */
     if (st.before) { try { await st.before(ctxFor(R)); } catch (e) { if (window.console) console.warn('tour', e); } }
     if (run !== R || my !== R.tok) return;
     let el = null;
