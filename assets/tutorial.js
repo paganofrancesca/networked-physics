@@ -299,7 +299,9 @@
     if (i < 0) { dir = 1; i = 0; }
     const my = ++R.tok; R.i = i;
     const st = R.steps[i], ui = R.ui;
+    const wasOn = ui.card.classList.contains('on');
     ui.card.classList.remove('on');
+    const fadeOut = wasOn && !fast() ? sleep(360) : null; /* la nuvoletta finisce di sparire prima che il testo cambi: niente lampi */
     if (st.before) { try { await st.before(ctxFor(R)); } catch (e) { if (window.console) console.warn('tour', e); } }
     if (run !== R || my !== R.tok) return;
     let el = null;
@@ -308,6 +310,7 @@
       if (run !== R || my !== R.tok) return;
       if (!el) return go(i + (dir || 1), dir || 1); /* bersaglio assente (per esempio nessun corso selezionato): salta il passo */
     }
+    if (fadeOut) { await fadeOut; if (run !== R || my !== R.tok) return; }
     R.cur = { st, el };
     fillCard(R, st, i);
     if (!el) { /* nuvoletta centrale, senza cursore */
