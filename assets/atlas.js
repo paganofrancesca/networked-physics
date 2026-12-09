@@ -2144,8 +2144,16 @@ function bindUI() {
     const body = document.querySelector('.body');
     const side = b.dataset.target === 'filters' ? 'left-off' : 'right-off';
     body.classList.toggle(side);
+    if (isMobile() && !body.classList.contains(side)) body.classList.add(side === 'left-off' ? 'right-off' : 'left-off');   /* su telefono un cassetto alla volta */
     setTimeout(() => sigma.refresh(), 260);
   }));
+  if (isMobile()) {
+    const body = document.querySelector('.body');
+    body.classList.add('left-off', 'right-off');
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 0);
+    /* un tocco sul grafico (o sulla barra dei comandi) chiude il cassetto aperto */
+    $('#stage').addEventListener('click', () => { if (!body.classList.contains('left-off') || !body.classList.contains('right-off')) body.classList.add('left-off', 'right-off'); });
+  }
   $$('.nav .tab').forEach((t) => { if (viewOff(t.dataset.mode)) t.hidden = true; });
   $$('.nav .tab').forEach((t) => t.addEventListener('click', () => { if (!t.disabled) setMode(t.dataset.mode); }));
   document.addEventListener('keydown', (e) => {
@@ -2311,6 +2319,9 @@ function bindLevelButtons() {
     if (b && LVL_KEYS.includes(b.dataset.level)) switchLevel(b.dataset.level);
   });
 }
+/* smartphone (stessa soglia di assets/mobile.css): i pannelli laterali sono cassetti sopra il grafico, chiusi all'avvio */
+const mobileMQ = window.matchMedia ? window.matchMedia('(max-width: 760px)') : { matches: false };
+const isMobile = () => mobileMQ.matches;
 const viewOff = (m) => (window.ATLAS_VIEWS_OFF || []).includes(m); /* viste spente: assets/viste-spente.js */
 function setMode(mode) {
   if (mode !== 'network' && (!views[mode] || viewOff(mode))) return;

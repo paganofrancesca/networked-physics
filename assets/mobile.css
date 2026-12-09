@@ -1,0 +1,47 @@
+/* Smartphone (schermi fino a 760 px): il grafico occupa tutto lo spazio; filtri e pannello del livello sono cassetti che si
+   aprono sopra il grafico con le linguette ai bordi; la scheda di dettaglio sale dal basso. Su schermi piu' larghi non cambia nulla.
+   Per spegnere tutto basta togliere il collegamento a questo file da index.html. */
+@media (max-width:760px){
+  #app{height:100vh;height:100dvh}
+  .top{flex-wrap:wrap;gap:6px 8px;padding:6px 10px}
+  .brand{min-width:0;flex:1 1 100%}
+  .brand h1{font-size:15px}
+  .hierarchy-switch{flex:1 1 150px;display:flex;align-items:center;gap:6px;min-width:0;font-size:12.5px}
+  .hierarchy-switch select{min-width:0;flex:1}
+  .hierarchy-switch select,.tb select{padding:4px 6px}
+  .actions{margin-left:auto;gap:2px}
+  .icon-btn{width:30px;height:34px}
+  #fullscreen{display:none}
+  .nav{overflow-x:auto;padding:0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;white-space:nowrap;padding:9px 10px}
+
+  .body{display:block;position:relative;overflow:hidden;min-height:0}
+  .stage{height:100%}
+  .side.left,.side.right{position:absolute;top:0;bottom:0;max-height:none;width:min(88vw,340px);z-index:9;box-shadow:0 0 28px rgba(0,0,0,.3);transition:none}
+  .side.left{left:0}
+  .side.right{right:0}
+  .body.left-off .side.left,.body.right-off .side.right{display:none}
+  .reopen{width:30px;height:54px;font-size:18px}
+
+  .toolbar{flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:6px 10px;scrollbar-width:none}
+  .toolbar::-webkit-scrollbar{display:none}
+  .toolbar>*{flex:0 0 auto}
+  .ttl{display:none}
+  .tb{white-space:nowrap}
+  .tb select{max-width:60vw}
+  select,input[type=search],input[type=text]{font-size:16px}
+
+  .legend{left:8px;font-size:11px;gap:4px 10px;padding:4px 8px;max-width:calc(100% - 16px)}
+  .status{padding:5px 10px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .details{left:0;right:0;top:auto;bottom:0;width:auto;max-height:55%;border-radius:14px 14px 0 0;z-index:7}
+  .popover,.popover.wide{position:fixed;left:8px;right:8px;width:auto;max-height:70vh;overflow:auto;z-index:30}
+  .check{padding:7px 0}
+
+  /* schede Sovrapposizioni, Matrice, Flusso, Confronto: barra dei comandi su una riga che scorre, schede di dettaglio dal basso */
+  .vbar{flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:6px 10px;scrollbar-width:none}
+  .vbar::-webkit-scrollbar{display:none}
+  .vbar>*{flex:0 0 auto}
+  .vbar .grow{display:none}
+  .view #hinfo,.view #sim-info{left:0;right:0;top:auto;width:auto;max-height:55%;border-left:0;border-top:1px solid var(--line)}
+}
