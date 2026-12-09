@@ -47,6 +47,13 @@
   padding:14px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,.28);opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease;font-size:13.5px;line-height:1.5}
 #tour .t-card.on{opacity:1;transform:none}
 #tour .t-card.wide{width:460px;padding:20px 22px 16px;font-size:14.5px;line-height:1.6}
+#tour .t-card{max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain}
+#tour .t-card h3{letter-spacing:.1px}
+#tour .t-card.wide h3{padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+#tour .t-card ul.t-meth{list-style:none;margin:2px 0 10px;padding:0;display:flex;flex-direction:column;gap:7px}
+#tour .t-card ul.t-meth li{margin:0;padding:6px 10px 7px 12px;border-left:3px solid var(--tour-pink);background:var(--panel-2);border-radius:0 8px 8px 0;font-size:.94em;line-height:1.5}
+#tour .t-card ul.t-meth li b{display:block;color:var(--accent);font-size:.82em;letter-spacing:.6px;text-transform:uppercase;margin-bottom:1px}
+#tour .t-card p.t-note{padding:8px 11px;border-radius:8px;background:rgba(236,72,153,.09);border:1px solid rgba(236,72,153,.28)}
 #tour .t-card.center{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%)}
 #tour .t-card.center.on{transform:translate(-50%,-50%)}
 #tour .t-card h3{margin:0 0 4px;font-size:15px;font-weight:650}

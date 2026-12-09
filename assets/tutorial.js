@@ -56,7 +56,7 @@
     id: 'intro', wide: true, next: 'Start the tour',
     title: 'Networked Physics',
     text: '<p>This is a tool to explore the <b>network between courses and topics</b> of the Physics programmes at UniPA, <b>Triennale</b> and <b>Magistrale</b>. Each course sheet (syllabus) has been broken down into <b>atomic concepts</b> (level <b>L1</b>), which are then grouped into broader <b>topics</b> (level <b>L2</b>) in three different ways.</p>' +
-      '<p><b>What is solid and what is not.</b> The concepts and their links to the courses come directly from the course sheets. The grouping into topics is an <i>interpretation</i>: it was proposed by a language model or computed from the wording of the concepts, and it has limits that the tour explains.</p>' +
+      '<p class="t-note"><b>What is solid and what is not.</b> The concepts and their links to the courses come directly from the course sheets. The grouping into topics is an <i>interpretation</i>: it was proposed by a language model or computed from the wording of the concepts, and it has limits that the tour explains.</p>' +
       '<p>The network makes it easy to see similarities between courses: which concepts they share, where programmes overlap, how topics are organised. You can read the original course sheets (PDF) next to the analysis. Technical terms underlined with dots (such as <b>betweenness</b>) can be clicked to see what they mean.</p>' +
       '<p>Let me show you around: a pink cursor will point at the main parts.</p>',
   };
@@ -69,10 +69,12 @@
         text: 'The same atomic concepts can be grouped into topics in different ways: an <b>LLM taxonomy</b>, an <b>Embedding</b>-based grouping, or a <b>Hybrid</b> (embeddings plus language-model judgements and reviews). Switch here and every screen follows.' },
       { id: 'limits', target: lab('#hierarchy-source'), place: 'bottom', wide: true, title: 'Limits of the L2 grouping',
         text: '<p><b>L1 is solid, L2 is an interpretation.</b> Atomic concepts and course–concept links come directly from the course sheets and are the same in every method. L2 topics are a grouping of those concepts, and no grouping is <i>the</i> correct one: each method makes its own choices and has its own limits.</p>' +
-          '<p><b>LLM taxonomy.</b> A language model proposes the topics and their names. Broad topics can gather concepts that share only a word, and some of them are still being corrected.<br>' +
-          '<b>Embedding.</b> Concepts are grouped by how alike their wording is, which is not the same as the same subject; the number of clusters is a choice, not a measurement.<br>' +
-          '<b>Hybrid.</b> Embeddings corrected with language-model judgements and reviews. It was reviewed by a language model, not unit by unit by a person.</p>' +
-          '<p>So read overlaps at L2 as indications, not as facts, and compare methods: where they agree, the grouping is more trustworthy. How each one is built is in <b>How each hierarchy is built</b> (button in the header).</p>' },
+          '<ul class="t-meth">' +
+          '<li><b>LLM taxonomy.</b> A language model proposes the topics and their names. Broad topics can gather concepts that share only a word, and some of them are still being corrected.</li>' +
+          '<li><b>Embedding.</b> Concepts are grouped by how alike their wording is, which is not the same as the same subject; the number of clusters is a choice, not a measurement.</li>' +
+          '<li><b>Hybrid.</b> Embeddings corrected with language-model judgements and reviews. It was reviewed by a language model, not unit by unit by a person.</li>' +
+          '</ul>' +
+          '<p class="t-note">So read overlaps at L2 as indications, not as facts, and compare methods: where they agree, the grouping is more trustworthy. How each one is built is in <b>How each hierarchy is built</b> (button in the header).</p>' },
       { id: 'level', target: '#scale-cards', place: 'left', before: (c) => c.expandSides('right-off'), title: 'Level of detail',
         text: 'The curriculum is described at more than one scale: <b>L1</b> are the atomic concepts, the finest grain, and <b>L2</b> groups them into broader topics. Click a card to change scale.' },
       { id: 'filters', target: '#filters', place: 'right', before: (c) => c.expandSides('left-off'), title: 'Filters',
