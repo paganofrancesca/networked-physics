@@ -1446,7 +1446,7 @@ function methodHTML() {
   return `<h3>What the network shows</h3>
     <p>Courses of the UniPA Physics degrees (Triennale and Magistrale) linked to the atomic concepts (L1) extracted from their published programmes. A link means "the course treats this concept": it carries no hours and no weight.</p>
     <h3>Three groupings of the same concepts</h3>
-    <p>L1 is identical in every method. The <b>Hierarchy</b> menu chooses how the L1 concepts are grouped into L2 topics${SHOW_L3 ? ' and L3 areas' : ''}: <b>LLM taxonomy</b> (grouping proposed by a language model), <b>Embedding</b> (clusters of sentence embeddings of label and definition; names built automatically from member terms) or <b>Hybrid</b> (provisional). Each concept has one L2 topic per method. L2 and L3 have not been validated unit by unit.</p>
+    <p>L1 is identical in every method. The <b>Hierarchy</b> menu chooses how the L1 concepts are grouped into L2 topics${SHOW_L3 ? ' and L3 areas' : ''}: <b>LLM taxonomy</b> (grouping proposed by a language model), <b>Embedding</b> (clusters of sentence embeddings of label and definition; names built automatically from member terms) or <b>Hybrid</b> (embeddings plus language-model judgements and reviews). Each concept has one L2 topic per method. L2 and L3 have not been validated unit by unit.</p>
     <h3>Same concept or same family</h3>
     <p>Two courses can share an L2 topic because they teach the <i>same</i> L1 concept, or only because they teach <i>different</i> concepts of the same topic. The course panel and the Overlap tab always count the two cases separately.</p>
     <h3>Levels and links</h3>
@@ -1456,7 +1456,7 @@ function methodHTML() {
     <p>Computed for the Embedding hierarchy only: a concept is flagged when its nearest centroid and its nearest neighbours (k-NN) point to different units, so its L2 placement could change (${fmt(stateCount('EMB', (r) => r.incerta === true))} concepts). This individual flag differs from the recorded state "unstable" (${fmt(stateCount('EMB', (r) => r.stato === 'incerta'))} concepts). Hybrid has no instability estimate (not computed). Neither says anything against the concept or its course links.</p>
     <h3>Assignment states</h3>
     <p>${METODI_STATI.map(([k, name]) => `<b>${name}</b>: ${Object.entries(stateTally(k)).sort((a, b) => b[1] - a[1]).map(([s, n]) => `${esc(statoText(s))} ${fmt(n)}`).join(' · ')}`).join('<br>')}</p>
-    <p class="hint">Hybrid "reviewed" = 28 LLM revisions + 23 proposed new groups (55 recorded decisions, 4 still to review); the 191 new provisional Hybrid assignments are a separate set. LLM: 152 provisional assignments remain to be reviewed in the scientific phase; ${SHOW_L3 ? `${fmt(atomsOfL3Placeholder())} concepts sit under the placeholder area "awaiting L3 assignment". ` : ''}Source: kg/riallineamento_v2 registers (see README).</p>
+    <p class="hint">Hybrid "reviewed" = 28 LLM revisions + 23 proposed new groups (55 recorded decisions, 4 still to review); the 191 concepts added later to Hybrid were reviewed by an independent LLM pass and are counted separately. LLM: 152 provisional assignments remain to be reviewed in the scientific phase; ${SHOW_L3 ? `${fmt(atomsOfL3Placeholder())} concepts sit under the placeholder area "awaiting L3 assignment". ` : ''}Source: kg/riallineamento_v2 registers (see README).</p>
     <h3>Review of the definitions</h3>
     ${c ? `<div class="kv">${kvHTML(order.filter((k) => c[k]).map((k) => [REVIEW_INFO[k][0], fmt(c[k])]))}</div>` : ''}`;
 }

@@ -41,7 +41,7 @@
        ['auto', 'New concepts added later', 'A new concept joins the closest cluster centroid when the similarity clears τ = 0.423, otherwise it is flagged “to review”.'],
        ['auto', 'Instability flag', 'A concept is flagged when its nearest centroid and its nearest neighbours point to different clusters.']],
       '<b>Limits.</b> Similar wording is not the same as the same topic: a cluster can mix neighbouring subjects. The number of clusters is a choice, not a measurement.');
-    const hyb = col('3 · Hybrid (provisional)',
+    const hyb = col('3 · Hybrid',
       'Starts from the same vectors as Embedding, then bends the clustering with scientific judgements and has the clusters reviewed.',
       [[fmt(H.l2), 'L2 families'], [fmt(H.l3), 'L3 domains'], [fmt(H.n), 'L1 concepts']],
       [['auto', 'Same vectors as Embedding', 'all-mpnet-base-v2 on label and definition. A learned metric was tested and rejected: none beat the plain vectors.'],
@@ -49,7 +49,7 @@
        ['auto', 'Constrained clustering', 'Bottom-up average-linkage clustering where the judgements pull concepts together or push them apart. They are soft: none forces a merge or a ban. Cut at 704 clusters.'],
        ['llm', 'Cluster review', '596 cluster-level reviews: split, merge or confirm, each family with a label and a definition (863 families after wave 2).'],
        ['llm', 'L3 domains', 'Ward on the L2 family descriptions plus the structure of the other taxonomies, then reviewed by an LLM. The number of domains was not forced.'],
-       ['llm', 'Provisional concepts reviewed', `191 concepts added later were reviewed by an independent LLM pass (${sc(H, 'revisionata_LLM_indipendente')} assignments).`],
+       ['llm', 'Concepts added later, reviewed', `191 concepts added later were reviewed by an independent LLM pass (${sc(H, 'revisionata_LLM_indipendente')} assignments).`],
        ['person', 'Human validation', `${sc(H, 'revisionata')} concepts validated by a person so far; the rest of the hierarchy is not human-validated.`]],
       `<b>Limits.</b> Every judgement is an LLM judgement, not an expert’s. ${sc(H, 'da_rivedere')} concepts are still single “to review” units. The soft judgements are not guaranteed to be satisfied: some families still contain a pair the judgements wanted apart.`);
     const row = (h, a, b, c) => `<tr><th>${h}</th><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
@@ -64,7 +64,7 @@
         ${row('Names and definitions', 'Written by the LLM', 'Built from member terms', 'Written by the LLM')}
         ${row('L2 units', fmt(L.l2), fmt(E.l2), fmt(H.l2))}
         ${row('Human validation', `${sc(L, 'revisionata')} concepts`, `${sc(E, 'revisionata')} concepts`, `${sc(H, 'revisionata')} concepts`)}
-        ${row('Status', 'Draft', 'Reproducible, unvalidated', 'Provisional')}
+        ${row('Status', 'Draft', 'Reproducible, unvalidated', 'Reviewed by LLM, not human-validated')}
       </tbody></table>
       <p class="pl-foot">Counts are read from the data loaded in this page. Use the Hierarchy menu to switch method; the same concept can sit in different families in each.</p></div>`;
   }
