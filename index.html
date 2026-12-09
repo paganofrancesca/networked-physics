@@ -27,6 +27,13 @@
         <h1>Networked Physics</h1>
         <p class="sub">UniPA · Curriculum Knowledge Network</p>
       </div>
+      <!-- solo su telefono (assets/mobile.css): aprono e chiudono il menu in alto e la barra dei comandi -->
+      <button id="m-ctl" class="m-btn" type="button" title="Show or hide the controls" aria-label="Show or hide the controls" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+      </button>
+      <button id="m-menu" class="m-btn" type="button" title="Show or hide the menu" aria-label="Show or hide the menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
     <div class="search">
       <input id="search" type="search" list="search-list" placeholder="Search courses, concepts, clusters" autocomplete="off" aria-label="Global search">
@@ -137,7 +144,7 @@
         <section>
           <h3>Display</h3>
           <label class="range-row">Node size <output id="size-out">1.0×</output>
-            <input type="range" id="f-size" min="0.5" max="2" step="0.1" value="1"></label>
+            <input type="range" id="f-size" min="0.5" max="3" step="0.1" value="1"></label>
           <label class="range-row">Edge opacity <output id="op-out">35%</output>
             <input type="range" id="f-op" min="0" max="1" step="0.05" value="0.35"></label>
           <label class="range-row">Labels

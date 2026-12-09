@@ -265,7 +265,9 @@ function sizeOf(n) {
   const v = metricValue(n, state.metric);
   if (v === null) return 3 * state.size;
   const t = r.max > r.min ? (v - r.min) / (r.max - r.min) : 0.5;
-  let s = 3 + 11 * Math.sqrt(t);
+  /* argomenti/concetti: base 3.8 (erano 3): con centinaia di nodi attorno ai corsi restavano puntini quasi invisibili */
+  const base = n.kind === 'course' ? 3 : 3.8;
+  let s = base + (14 - base) * Math.sqrt(t);
   /* tetto: i nodi non si coprono fra loro (distanza dei vicini piu' prossimi, calcolata a ogni layout) */
   const cap = n.kind === 'course' ? state.capC : state.capU;
   if (cap) s = Math.min(s, cap);
@@ -488,7 +490,7 @@ function drawNodeLabels(ctx, W, H) {
     const v = sigma.graphToViewport({ x: a.x, y: a.y });
     if (v.x < -20 || v.x > W + 20 || v.y < -20 || v.y > H + 20) return;
     const isC = a.kind === 'course', selC = isC && state.selCourses.has(courseKey(id));
-    if (!isC && state.labels === 'auto' && d.size < 3.2 && !focus && !(state.selected === id)) return;
+    if (!isC && state.labels === 'auto' && d.size < 5.7 && !focus && !(state.selected === id)) return;
     items.push({ x: v.x, y: v.y, r: d.size, label: TR(a.label), isC, pr: (id === f ? 1e9 : 0) + (focus ? 1e7 : 0) + (selC ? 1e8 : 0) + (isC ? 1e5 : 0) + d.size * 100 + (a.degree || 0) });
   });
   items.sort((p, q) => q.pr - p.pr);
@@ -1170,11 +1172,11 @@ function applyAutoSize(token) {
     /* i concetti non si coprono: raggio massimo pari a meta' della distanza dal vicino piu' prossimo (5° percentile);
        i corsi hanno un tetto proprio, perche' attorno a ciascuno resta libero solo lo spazio fra il suo bordo e i vicini */
     const nnAll = AL.nearestPercentile(P, 0.05) * ppu;
-    state.capU = clampN(0.46 * nnAll, 1.6, 14);
+    state.capU = clampN(0.46 * nnAll, 5.5, 14);   /* minimo 5.5 (era 1.6): in layout affollati gli argomenti possono sfiorarsi, ma si vedono */
     const ci = isC.map((c, i) => (c ? i : -1)).filter((i) => i >= 0);
     if (ci.length > 1 || (ci.length === 1 && P.length > 1)) {
       const nnC = AL.nearestPercentile(P, 0.05, ci) * ppu;
-      state.capC = clampN(0.95 * (nnC - state.capU), 5, 14);
+      state.capC = clampN(0.95 * (nnC - state.capU), 7.5, 14);   /* i corsi restano piu' grandi degli argomenti */
     }
   }
   resize();
@@ -2150,6 +2152,15 @@ function bindUI() {
   if (isMobile()) {
     const body = document.querySelector('.body');
     body.classList.add('left-off', 'right-off');
+    /* anche il menu in alto (gerarchia, lingua, icone, ricerca) e la barra dei comandi (rete, layout, dimensione) partono chiusi */
+    const app = $('#app');
+    app.classList.add('hdr-off', 'ctl-off');
+    [['#m-menu', 'hdr-off'], ['#m-ctl', 'ctl-off']].forEach(([sel, cl]) => {
+      const b = $(sel); if (!b) return;
+      const sync = () => b.setAttribute('aria-expanded', String(!app.classList.contains(cl)));
+      sync();
+      b.addEventListener('click', () => { app.classList.toggle(cl); sync(); setTimeout(() => window.dispatchEvent(new Event('resize')), 30); });
+    });
     setTimeout(() => window.dispatchEvent(new Event('resize')), 0);
     /* un tocco sul grafico (o sulla barra dei comandi) chiude il cassetto aperto */
     $('#stage').addEventListener('click', () => { if (!body.classList.contains('left-off') || !body.classList.contains('right-off')) body.classList.add('left-off', 'right-off'); });

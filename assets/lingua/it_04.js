@@ -11,6 +11,8 @@ if (window.AtlasI18n) window.AtlasI18n.add('it', {
   'Networked Physics': 'Networked Physics',
   'Welcome to': 'Benvenuti in',
   'Show filters': 'Mostra i filtri',
+  'Show or hide the controls': 'Mostra o nascondi i comandi',
+  'Show or hide the menu': 'Mostra o nascondi il menu',
   'Show level panel': 'Mostra il pannello Livello',
   'HYB_L{n1}': 'HYB_L{n1}',
   'PHYS-{n1}/A': 'PHYS-{n1}/A',

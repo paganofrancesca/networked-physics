@@ -66,9 +66,9 @@
         text: 'Type a course, a concept or a cluster and pick a result: the network jumps straight to it. Press <b>/</b> anywhere to focus this box.' },
       { id: 'hierarchy', target: lab('#hierarchy-source'), place: 'bottom', title: 'Three ways to organise topics',
         text: 'The same atomic concepts can be grouped into topics in different ways: an <b>LLM taxonomy</b>, an <b>Embedding</b>-based grouping, or a <b>Hybrid</b> (provisional). Switch here and every screen follows.' },
-      { id: 'level', target: '#scale-cards', place: 'left', before: (c) => c.expandSides(), title: 'Level of detail',
+      { id: 'level', target: '#scale-cards', place: 'left', before: (c) => c.expandSides('right-off'), title: 'Level of detail',
         text: 'The curriculum is described at more than one scale: <b>L1</b> are the atomic concepts, the finest grain, and <b>L2</b> groups them into broader topics. Click a card to change scale.' },
-      { id: 'filters', target: '#filters', place: 'right', before: (c) => c.expandSides(), title: 'Filters',
+      { id: 'filters', target: '#filters', place: 'right', before: (c) => c.expandSides('left-off'), title: 'Filters',
         text: 'Show only Triennale or Magistrale, pick years, keep only concepts shared by several courses, choose which courses to look at, or highlight one community. <b>Reset filters</b> brings everything back.' },
       { id: 'toolbar', target: lab('#layout'), place: 'bottom', title: 'Network, layout and size',
         text: 'This bar changes how the network is drawn. <b>Network</b>: courses and knowledge nodes together (bipartite) or courses linked to courses. <b>Layout</b>: how nodes are arranged. <b>Size by</b>: what makes a node bigger, such as degree, betweenness, closeness or PageRank.' },
@@ -169,9 +169,9 @@
   }
   function ctxFor(R) {
     return {
-      expandSides() { /* se l'utente aveva chiuso un pannello laterale lo riapre per il tour e poi lo richiude */
+      expandSides(only) { /* se l'utente aveva chiuso un pannello laterale lo riapre per il tour e poi lo richiude (su telefono, solo quello che serve al passo) */
         const b = $('.body'); if (!b) return;
-        ['left-off', 'right-off'].forEach((cl) => { if (b.classList.contains(cl)) { b.classList.remove(cl); R.cleanups.push(() => b.classList.add(cl)); } });
+        ['left-off', 'right-off'].filter((cl) => !only || cl === only).forEach((cl) => { if (b.classList.contains(cl)) { b.classList.remove(cl); R.cleanups.push(() => b.classList.add(cl)); } });
       },
       async selectDemo() { R.demo = demoCourse(); if (R.demo) await core().focusNode('c:' + R.demo); },
       openSheet() { const S = window.AtlasScheda; if (S && R.demo && S.has(R.demo)) S.open(R.demo); },
@@ -351,6 +351,10 @@
     if (name === 'main' && core().state.mode !== 'network') core().setMode('network');
     const R = { name, steps: (opts.welcome ? [INTRO] : []).concat(def.steps), i: -1, tok: 0, cleanups: [], demo: null };
     run = R;
+    { /* su telefono menu in alto e barra dei comandi sono chiusi: per il tour si aprono e poi si richiudono */
+      const app = $('#app');
+      ['hdr-off', 'ctl-off'].forEach((cl) => { if (app && app.classList.contains(cl)) { app.classList.remove(cl); R.cleanups.push(() => { app.classList.add(cl); window.dispatchEvent(new Event('resize')); }); } });
+    }
     R.ui = mount();
     if (name === 'main') { /* ripristino a fine tour: selezione e scheda PDF come li aveva l'utente */
       const prevSel = core().state.selected, sheetWas = !!(window.AtlasScheda && window.AtlasScheda.isOpen());

@@ -1,11 +1,22 @@
 /* Smartphone (schermi fino a 760 px): il grafico occupa tutto lo spazio; filtri e pannello del livello sono cassetti che si
    aprono sopra il grafico con le linguette ai bordi; la scheda di dettaglio sale dal basso. Su schermi piu' larghi non cambia nulla.
    Per spegnere tutto basta togliere il collegamento a questo file da index.html. */
+/* i due pulsanti che aprono/chiudono menu e comandi esistono solo su telefono */
+.m-btn{display:none}
 @media (max-width:760px){
   #app{height:100vh;height:100dvh}
   .top{flex-wrap:wrap;gap:6px 8px;padding:6px 10px}
   .brand{min-width:0;flex:1 1 100%}
   .brand h1{font-size:15px}
+  .brand>div{margin-right:auto}
+  .m-btn{display:grid;place-items:center;width:38px;height:34px;padding:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel-2);color:var(--muted);cursor:pointer}
+  .m-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+  .m-btn[aria-expanded="true"]{color:var(--accent);border-color:var(--accent)}
+  #app .top .search{display:block;flex:1 1 100%;max-width:none;order:5}
+  .search kbd{display:none}
+  #app.hdr-off .hierarchy-switch,#app.hdr-off .actions,#app.hdr-off .top .search{display:none}
+  #app.ctl-off .toolbar,#app.ctl-off .vbar{display:none}
+  #app.ctl-off .stage{grid-template-rows:minmax(0,1fr) auto}   /* senza la barra dei comandi il grafico resta nella riga che si allarga */
   .hierarchy-switch{flex:1 1 150px;display:flex;align-items:center;gap:6px;min-width:0;font-size:12.5px}
   .hierarchy-switch select{min-width:0;flex:1}
   .hierarchy-switch select,.tb select{padding:4px 6px}
