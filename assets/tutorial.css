@@ -12,6 +12,14 @@
 #tour-splash .ts-w{margin:6px 0 0;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
 #tour-splash h2{margin:0;font-size:34px;font-weight:650;letter-spacing:.2px;color:var(--text)}
 #tour-splash p{margin:0;color:var(--muted);font-size:14px}
+#tour-splash .ts-lang{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:22px}
+#tour-splash .ts-lh{font-size:12px;letter-spacing:.4px;color:var(--muted)}
+#tour-splash .ts-lb{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+#tour-splash .ts-lb button{border:0;background:transparent;color:var(--text);font:inherit;font-size:14px;font-weight:600;padding:8px 22px;cursor:pointer}
+#tour-splash .ts-lb button+button{border-left:1px solid var(--line)}
+#tour-splash .ts-lb button:hover{background:var(--panel-2)}
+#tour-splash .ts-lb button.on{background:var(--accent);color:#fff}
+#tour-splash .ts-lb button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
 /* ---- tour ---- */
 #tour{position:fixed;inset:0;z-index:9500;pointer-events:none}

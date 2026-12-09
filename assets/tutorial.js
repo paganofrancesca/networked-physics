@@ -181,15 +181,29 @@
   /* ---------- schermata di benvenuto ---------- */
   function splash() {
     return new Promise((resolve) => {
+      const I = window.AtlasI18n;
+      /* alla primissima visita (lingua mai scelta) la schermata aspetta che si scelga la lingua o si clicchi; poi, per chi ha gia' scelto,
+         si chiude da sola. ATLAS_TOUR_FAST (solo le prove) non aspetta mai. */
+      const waits = !!I && window.ATLAS_TOUR_FAST !== true && !I.chosen();
       const s = document.createElement('div'); s.id = 'tour-splash'; s.setAttribute('role', 'presentation');
       s.innerHTML = '<div class="ts-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M12 7.4v3.2M12 10.6l-5.4 5.2M12 10.6l5.4 5.2"/></svg>' +
-        '<div class="ts-w">Welcome to</div><h2>Networked Physics</h2><p>UniPA · Curriculum Knowledge Network</p></div>';
+        '<div class="ts-w">Welcome to</div><h2>Networked Physics</h2><p>UniPA · Curriculum Knowledge Network</p>' +
+        (I ? '<div class="ts-lang" data-i18n="off" role="group" aria-label="Lingua / Language"><span class="ts-lh">Scegli la lingua · Choose your language</span>' +
+          '<span class="ts-lb"><button type="button" data-lang="it">Italiano</button><button type="button" data-lang="en">English</button></span></div>' : '') + '</div>';
       document.body.appendChild(s);
       let done = false;
       const finish = () => { if (done) return; done = true; s.classList.remove('on'); setTimeout(() => { s.remove(); resolve(); }, fast() ? 0 : 750); };
-      s.addEventListener('click', finish);
-      setTimeout(() => s.classList.add('on'), 30);
-      setTimeout(finish, fast() ? 10 : 30 + 700 + 2100);
+      const sync = () => s.querySelectorAll('.ts-lang button').forEach((b) => { const on = I && b.dataset.lang === I.lang; b.classList.toggle('on', !!on); b.setAttribute('aria-pressed', String(!!on)); });
+      s.addEventListener('click', (e) => {
+        const b = e.target.closest && e.target.closest('.ts-lang button');
+        if (!b) return finish();
+        e.stopPropagation(); if (I) I.set(b.dataset.lang); sync();
+        setTimeout(finish, fast() ? 0 : 450); /* il tempo di vedere la scelta */
+      });
+      s.addEventListener('keydown', (e) => { if (e.key === 'Escape') finish(); });
+      sync();
+      setTimeout(() => { s.classList.add('on'); const on = s.querySelector('.ts-lang button.on'); if (on && waits) on.focus({ preventScroll: true }); }, 30);
+      if (!waits) setTimeout(finish, fast() ? 10 : 30 + 700 + 2100);
     });
   }
   async function waitCore() {

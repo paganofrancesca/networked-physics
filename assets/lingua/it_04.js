@@ -9,6 +9,7 @@ if (window.AtlasI18n) window.AtlasI18n.add('it', {
   'Only this course': 'Solo questo corso',
   'Shared by several courses': 'Condiviso da più corsi',
   'Networked Physics': 'Networked Physics',
+  'Welcome to': 'Benvenuti in',
   'Show filters': 'Mostra i filtri',
   'Show level panel': 'Mostra il pannello Livello',
   'HYB_L{n1}': 'HYB_L{n1}',

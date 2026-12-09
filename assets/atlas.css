@@ -361,3 +361,6 @@ table.ms tr.cur td{font-weight:600}
 .cmp-pairs i{margin-right:1px}
 #cmp-body .cnet{width:100%;max-height:640px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 #cmp-body .cn-node:hover{stroke:var(--accent);stroke-width:2}
+
+/* filtro «Link evidence» nascosto (9 dicembre 2026): le caselle restano spuntate, quindi nessun collegamento è escluso */
+.filtro-spento { display: none !important; }

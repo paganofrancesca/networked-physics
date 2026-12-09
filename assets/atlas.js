@@ -38,7 +38,7 @@ const COM_PAL = ['#c2962b', '#5b8c5a', '#b5651d', '#4f7d9c', '#8e6c8a', '#2e8b57
   '#bc8f8f', '#556b2f', '#7b68ee', '#cd853f'];
 const METRIC_LABEL = { degree: 'Degree', weighted: 'Weighted degree (shared concepts)', betweenness: 'Betweenness', closeness: 'Closeness', pagerank: 'PageRank',
   n_atoms: 'Atomic concepts', n_courses: 'Courses' };
-const DEFAULTS = { projection: 'bip', simMeasure: 'shared', simMin: 1, layout: 'knowledge_map', metric: 'degree',
+const DEFAULTS = { projection: 'bip', simMeasure: 'shared', simMin: 1, layout: 'course_centred', metric: 'degree', /* layout iniziale e della «Home»: Course-centred (deciso il 9 dicembre 2026) */
   showTri: true, showMag: true, showKnow: true, shared: false, sharedTM: false, minCourses: 1, community: 'all',
   hops: 0, size: 1, edgeOp: 0.35, labels: 'auto', selAll: false, hulls: false, colorCom: false };
 
@@ -2059,7 +2059,7 @@ async function goHome() {
   state.morph = null;
   leaveLayoutPreset();
   state.layBeforeMono = null;
-  state.layout = 'knowledge_map';
+  state.layout = DEFAULTS.layout;
   state.metric = 'degree';
   await switchLevel(K(SHOW_L3 ? 'L3' : 'L2'));
   if (state.projection !== 'bip') await setProjection('bip');

@@ -231,6 +231,7 @@
 
   window.AtlasI18n = {
     get lang() { return lang; }, set, t, tr, add, addTitles, apply: (root) => pass(root),
+    chosen: () => LANGS.includes(stored()), /* la lingua e' stata scelta esplicitamente (interruttore, schermata di benvenuto o ?lang=)? */
     onChange: (f) => listeners.push(f), langs: LANGS.slice(),
     misses: () => [...missSet], clearMisses: () => missSet.clear(),
     size: () => ({ ui: store.it.ui.size, titles: store.it.titles.size }),
