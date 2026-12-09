@@ -1518,5 +1518,7 @@ window.AtlasI18n && window.AtlasI18n.addTitles('it', {
   'Atomic and Molecular Masses': 'Masse atomiche e molecolari',
   'Mathematical Induction and Proof Techniques': 'Induzione matematica e tecniche di dimostrazione',
   'Molecular Orbital Theory': 'Teoria degli orbitali molecolari',
-  'Discrete Dynamical Systems': 'Sistemi dinamici discreti'
+  'Discrete Dynamical Systems': 'Sistemi dinamici discreti',
+  'Landau Theory of Phase Transitions': 'Teoria di Landau delle transizioni di fase',
+  'Landau Levels': 'Livelli di Landau'
 });
