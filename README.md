@@ -17,5 +17,3 @@ It lets you explore the network of courses and concepts, compare courses, and lo
 ## Third-party libraries (in `vendor/`)
 [graphology](https://graphology.github.io/) (MIT), [Sigma.js](https://www.sigmajs.org/) (MIT), [D3](https://d3js.org/) (ISC).
 
-## Licence
-To be decided by the author (until a `LICENSE` file is added, all rights are reserved).
